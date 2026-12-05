@@ -1,0 +1,97 @@
+@font-face { 
+    font-family: "Bloodcrow";
+    src: url("Fonts/bloodcrow.ttf") format("truetype");
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+/* Basic page setup: remove the browser's default margin and page scrollbars. */
+body {
+    margin: 0;
+    overflow-x: hidden; /* Prevent sideways scrolling, but allow scrolling down. */
+}
+
+.videosection {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Each video section fills one screen. */
+    overflow: hidden;
+    z-index: 2;
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fill the section, cropping the video if needed. */
+}
+
+
+/* Black fade at the bottom of every video section */
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.5) 45%,
+        #000000 100%
+    );
+
+    z-index: 999;
+}
+
+
+
+/* Place the title near the bottom-left; its size adjusts to the screen. */
+.title {
+    position: absolute;
+    left: clamp(1rem, 5vw, 4rem);
+    bottom: clamp(1.5rem, 6vh, 4rem);
+    z-index: 3;
+    color: white;
+    font-family: "Bloodcrow", sans-serif;
+}
+
+.title h1 {
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 6rem);
+    line-height: 1;
+    letter-spacing: 0.001em;
+}
+
+/* The black loading screen covers the video and centers the percentage. */
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: black;
+    color: white;
+    font-size: clamp(2rem, 8vw, 5rem);
+    transform: translateY(0);
+    transition: transform 2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Move the loading screen above the page when loading finishes. */
+.loader.hide {
+    transform: translateY(-100%);
+}
+
+/* Keep the loading screen from moving for people who reduce animations. */
+@media (prefers-reduced-motion: reduce) {
+    .loader {
+        transition-duration: 0.01ms;
+    }
+}
